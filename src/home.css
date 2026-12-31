@@ -27,6 +27,22 @@
 .cover-shot.visible-shot {
   opacity: 1;
 }
+.cover-shot--cover {
+  object-position: 70% 18%;
+}
+@media (min-width: 1740px) {
+  .cover-shot--cover {
+    width: 1740px;
+    left: auto;
+    mask-image: linear-gradient(to right, transparent, black 18%);
+  }
+}
+@media (min-width: 2180px) {
+  .cover-shot--cover {
+    right: calc((100% - 2180px) / 2);
+    mask-image: linear-gradient(to right, transparent, black 18% 86%, transparent);
+  }
+}
 .shade {
   z-index: -2;
   background:
@@ -395,6 +411,9 @@
   .cover-shot {
     object-position: 60% 45%;
   }
+  .cover-shot--cover {
+    object-position: 72% center;
+  }
   .cover-copy h1 {
     font-size: 8.6vw;
   }
@@ -429,6 +448,9 @@
   .cover-shot {
     object-position: 65% 45%;
   }
+  .cover-shot--cover {
+    object-position: 71% center;
+  }
   .manifesto {
     grid-template-columns: 1fr 1fr;
     gap: 25px;
@@ -456,6 +478,11 @@
     object-position: 79% center;
     height: 77%;
   }
+  .cover-shot--cover {
+    height: 66%;
+    object-position: 93% center;
+    mask-image: linear-gradient(to bottom, black 62%, rgb(0 0 0 / 43%) 78%, transparent);
+  }
   .shade {
     background:
       linear-gradient(0deg, #16130f 0%, #16130f 23%, #14110eda 38%, #18130d4d 62%, #21181100 80%),
@@ -481,6 +508,7 @@
     letter-spacing: -0.031em;
   }
   .cover-copy .eyebrow {
+    text-shadow: 0 1px 5px #0e0904, 0 0 12px #0e0904;
     font-size: 10px;
     letter-spacing: 0.16em;
   }

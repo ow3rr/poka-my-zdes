@@ -36,7 +36,7 @@ import {
 import type { Book, Session } from '../lib/schema'
 
 const photos = [
-  ['cover', 'Женщина с чашкой у окна'],
+  ['cover', 'Старинный кинопроектор и семейные фотографии на деревянном столе'],
   ['run', 'Двое детей бегут к реке'],
   ['photo', 'Человек рассматривает старые фотографии'],
 ]
@@ -77,7 +77,7 @@ function Cover({ live, next }: { live?: Session; next?: Session }) {
         <img
           key={id}
           src={frame(id)}
-          className={'cover-shot ' + (index === i ? 'visible-shot' : '')}
+          className={`cover-shot cover-shot--${id}${index === i ? ' visible-shot' : ''}`}
           aria-hidden={i !== index}
           alt={alt}
           fetchPriority={i === 0 ? 'high' : 'low'}
