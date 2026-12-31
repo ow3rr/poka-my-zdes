@@ -1,0 +1,8 @@
+.studio/
+dist/
+docs/
+node_modules/
+package-lock.json
+public/
+test-results/
+playwright-report/

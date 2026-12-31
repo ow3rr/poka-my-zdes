@@ -1,0 +1,116 @@
+.people-list {
+  margin-top: 32px;
+}
+.people-list > a {
+  display: grid;
+  grid-template-columns: 58px 1.4fr 0.6fr 1fr 1fr 32px;
+  gap: 22px;
+  align-items: center;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.people-list > a:hover,
+.people-list > a > svg {
+  color: var(--oxide);
+}
+.people-list > a > div small {
+  display: block;
+  margin-bottom: 4px;
+}
+.people-list > a > div > span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.repeat-picker {
+  max-height: 390px;
+  overflow: auto;
+  scrollbar-color: #b7aa94 transparent;
+}
+.repeat-picker .check {
+  padding-right: 8px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.compare-filters {
+  display: grid;
+  grid-template-columns: 1fr 2.4fr;
+  gap: 22px;
+}
+.compare-title {
+  margin: 20px auto;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 900px;
+}
+.compare-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+.compare-rows article {
+  padding: clamp(22px, 2.4vw, 36px);
+  background: #eee9de;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.compare-rows article > img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: var(--ink);
+}
+.compare-rows article > .split {
+  align-self: stretch;
+}
+.compare-rows article .text-link {
+  margin-top: auto;
+}
+.compare-rows blockquote {
+  font: 500 clamp(20px, 2vw, 29px)/1.44 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--oxide);
+}
+@media (max-width: 850px) {
+  .people-list > a {
+    grid-template-columns: 58px 1fr 0.4fr 0.8fr 27px;
+  }
+  .people-list > a > div:nth-of-type(4) {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  .people-list > a {
+    grid-template-columns: 52px 1fr 30px;
+    gap: 12px;
+  }
+  .people-list > a > div:nth-of-type(3) {
+    display: none;
+  }
+  .people-list > a > div:nth-of-type(5) {
+    grid-row: 2;
+    grid-column: 2/4;
+    font-size: 14px;
+  }
+  .people-list > a > div:nth-of-type(5) small {
+    display: inline;
+    margin-right: 10px;
+  }
+  .people-list .avatar {
+    width: 52px;
+    height: 52px;
+  }
+  .compare-filters,
+  .compare-rows {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .compare-title {
+    margin-block: 10px;
+  }
+}

@@ -1,0 +1,57 @@
+name: Check and publish the book
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Select Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Test, typecheck and assemble the offline site
+        run: |
+          npm test
+          npm run build
+          npm run check:public
+      - name: Exercise interviews and archive recovery in real browsers
+        run: |
+          npx playwright install --with-deps chromium webkit
+          npm run test:ui -- --project=chromium --project=webkit --project=narrow
+      - name: Package static assets only
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish to project Pages
+        id: deploy
+        uses: actions/deploy-pages@v5
