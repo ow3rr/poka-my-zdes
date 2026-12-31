@@ -1,3 +1,4 @@
+import { forChild } from '../content/childGuidance'
 import { useState, type ReactNode } from 'react'
 import { Pencil, Star, Flag, Plus, ChevronDown, ChevronUp, RotateCcw } from 'lucide-react'
 import {
@@ -278,7 +279,7 @@ export function Guidance({
     </div>
   )
 }
-function LibraryRow({ q, action }: { q: Question; action?: ReactNode }) {
+function LibraryRow({ q, action, kids }: { q: Question; action?: ReactNode; kids?: boolean }) {
   const b = useBook()
   const [open, set] = useState(false),
     [form, show] = useState(false)
@@ -315,7 +316,7 @@ function LibraryRow({ q, action }: { q: Question; action?: ReactNode }) {
           {action}
         </div>
       </div>
-      {open && <Guidance q={q} />}
+      {open && <Guidance q={kids ? forChild(q) : q} />}
       {form && <QuestionForm q={q} onClose={() => show(false)} />}
     </article>
   )
@@ -457,6 +458,7 @@ export function Library({
           <LibraryRow
             key={q.id}
             q={q}
+            kids={audience === 'child'}
             action={
               onAdd && (
                 <IconButton

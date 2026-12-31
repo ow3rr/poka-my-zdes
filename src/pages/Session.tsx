@@ -18,7 +18,7 @@ import {
 } from '../lib/model'
 import { edit, getBook, patchSession, useBook } from '../lib/store'
 import { Checklists, checksTotal, SilentTimer } from '../components/Checklists'
-import { Consents, ConsentStatus } from '../components/Consents'
+import { Consents, ConsentStatus, updateConsent } from '../components/Consents'
 import {
   Button,
   Field,
@@ -62,7 +62,9 @@ function Appointment({ s, onClose }: { s: Session; onClose: () => void }) {
           e.preventDefault()
           patchSession(s.id, (d) => {
             Object.assign(d, data)
-            for (const p of d.people) if (d.ages[p] && +d.ages[p] < 18) d.consents[p].minor = true
+            for (const p of d.people)
+              if (d.ages[p] && +d.ages[p] < 18 && !d.consents[p].minor)
+                updateConsent(d, p, { minor: true })
           })
           onClose()
         }}

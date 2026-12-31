@@ -69,8 +69,17 @@ export function register() {
           else if (worker.state === 'redundant' && !reg.active) patch({ failed: true })
         })
       })
-      void navigator.serviceWorker.ready.then((active) => {
-        if (active.scope === base.href) patch({ offline: true })
+      // A room diagram needs the separate math-symbol subset. Let WebKit
+      // complete that font request before the user switches to airplane mode.
+      void navigator.serviceWorker.ready.then(async (active) => {
+        if (active.scope !== base.href) return
+        try {
+          await document.fonts.load('600 16px "Manrope Variable"', 'Схема A ≈ 45°')
+          await document.fonts.ready
+          patch({ offline: true })
+        } catch {
+          patch({ failed: true })
+        }
       })
     })
     .catch(() => patch({ failed: true }))

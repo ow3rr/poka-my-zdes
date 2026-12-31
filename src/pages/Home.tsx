@@ -335,7 +335,13 @@ export function Home() {
                 Прогресс
               </h3>
               <p className="stat">
-                <strong>{done.length}</strong> из {current.length} интервью
+                {current.length ? (
+                  <>
+                    <strong>{done.length}</strong> из {current.length} интервью
+                  </>
+                ) : (
+                  'Пока нет записей'
+                )}
               </p>
               <Progress value={done.length} max={current.length} label="Интервью завершено" />
             </div>

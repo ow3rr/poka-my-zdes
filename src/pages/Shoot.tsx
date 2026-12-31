@@ -111,8 +111,10 @@ function NewMeeting({ parts }: { parts: string[] }) {
         ([15, 30, 60, 90, 120].includes(+minute) ? +minute : initial === 'child' ? 15 : 60),
     )
   const [scriptId, choose] = useState(saved?.id || '')
-  const upcomingYear = pre?.next ? +pre.next.slice(0, 4) : 0
-  const [cycle, setCycle] = useState(b.cycles.find((c) => c.year === upcomingYear)?.id || b.current)
+  const upcomingYear = pre?.next && pre.next >= today() ? +pre.next.slice(0, 4) : 0
+  const [cycle, setCycle] = useState(
+    b.cycles.find((c) => Math.abs(c.year - upcomingYear) <= 1)?.id || b.current,
+  )
   const [date, setDate] = useState(pre?.next && pre.next >= today() ? pre.next : today())
   const [time, setTime] = useState(''),
     [place, setPlace] = useState('')

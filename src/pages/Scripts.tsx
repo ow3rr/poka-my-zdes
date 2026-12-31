@@ -581,7 +581,7 @@ function Templates({ saved }: { saved?: Script }) {
         </div>
       </div>
       <ScriptEditor
-        key={script.id}
+        key={role + duration}
         script={script}
         onChange={persist}
         actions={

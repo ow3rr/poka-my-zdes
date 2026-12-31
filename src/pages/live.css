@@ -298,19 +298,11 @@ kbd {
   gap: 7px;
 }
 .flash {
-  position: fixed;
-  left: 50%;
-  bottom: clamp(80px, 15vh, 210px);
-  transform: translateX(-50%);
-  background: var(--ink);
-  color: var(--paper);
-  padding: 12px 24px;
-  border-radius: 7px;
-  z-index: 20;
-  font-weight: 660;
+  min-height: 23px;
+  text-align: center;
+  font: 400 14px/1.5 var(--mono);
+  color: var(--oxide);
   pointer-events: none;
-  white-space: nowrap;
-  box-shadow: 0 6px 25px #0004;
 }
 .live-list {
   display: grid;

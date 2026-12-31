@@ -15,7 +15,12 @@ test('installation, scoped worker, offline nested reload, offline PDF', async ({
 }) => {
   const messages: string[] = []
   page.on('console', (e) => {
-    if (e.type() === 'error') messages.push(e.text().slice(0, 120))
+    if (e.type() === 'error')
+      messages.push(e.location().url.split('/').pop() + ' ' + e.text().slice(0, 120))
+  })
+  page.on('requestfailed', (r) => {
+    if (r.url().includes('/poka-my-zdes/'))
+      messages.push('Failed ' + r.url().split('/').pop() + ' ' + r.failure()?.errorText)
   })
   await ready(page)
   expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).scope)).toBe(baseURL)
@@ -134,4 +139,38 @@ test('manual cycle change, edit and silent fifteen second clock', async ({ page:
   await expect(p.locator('audio,video')).toHaveCount(0)
   await timer.getByRole('button', { name: 'Сбросить' }).click()
   await expect(timer.locator('[role=timer]')).toHaveText('00:15')
+})
+
+test('reorder by pointer and touch without moving either closing line', async ({ page }, info) => {
+  test.skip(
+    !['chromium', 'narrow'].includes(info.project.name),
+    'Mouse and touch dispatch in reference Chromium sizes',
+  )
+  await page.goto('#scripts')
+  const source = page.locator('.edit-line').nth(0)
+  const target = page.locator('.edit-line').nth(1)
+  const original = await source.locator('.line-text>span').nth(1).innerText()
+  await source.scrollIntoViewIfNeeded()
+  if (info.project.name === 'chromium') {
+    await source.locator('.drag').dragTo(target)
+  } else {
+    const cdp = await page.context().newCDPSession(page)
+    await page.evaluate(() => document.fonts.ready)
+    await source.evaluate((el) => el.scrollIntoView({ block: 'start' }))
+    const a = await source.locator('.drag').boundingBox(),
+      b = await target.locator('.drag').boundingBox()
+    const x = a!.x + 12,
+      from = a!.y + 14,
+      to = b!.y + 15
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: from }] })
+    for (let i = 1; i <= 8; i++)
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x, y: from + ((to - from) * i) / 8 }],
+      })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await cdp.detach()
+  }
+  await expect(target.locator('.line-text>span').nth(1)).toContainText(original.trim())
+  await expect(page.locator('.edit-line').last()).toContainText('сохранить навсегда?')
 })

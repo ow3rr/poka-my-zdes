@@ -271,6 +271,10 @@ function Stage({ s }: { s: Session }) {
   const running = s.talk.since !== null
   const a = s.answers[s.activePerson][q.id]
   const kids = s.script.role === 'child'
+  useLayoutEffect(() => {
+    // Moving on after a long prompt must not leave the next one above the screen.
+    if (window.scrollY > 64) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [s.index])
   function edit(fn: (d: Session) => void) {
     patchSession(s.id, fn)
   }
@@ -445,6 +449,9 @@ function Stage({ s }: { s: Session }) {
           )}
         </section>
         <div className="live-bottom">
+          <div className="flash" role="status">
+            {message}
+          </div>
           <div className="quick-marks">
             {labels.map((type, i) => {
               const Icon = markIcons[type]
@@ -520,11 +527,6 @@ function Stage({ s }: { s: Session }) {
             <span>Таймер не управляет камерами</span>
           </div>
         </div>
-        {message && (
-          <div className="flash" role="status">
-            {message}
-          </div>
-        )}
       </div>
       {panel === 'plan' && (
         <Modal title="План реакции" onClose={close} theme="live-dialog" wide>
@@ -672,7 +674,7 @@ export function Live({ id }: { id: string }) {
     return (
       <main className="wrap page-head flow">
         <h2>Интервью не активно</h2>
-        {s?.status === 'live' && (
+        {s && !mayStart(s) && (
           <Notice variant="danger">
             Остановите камеры. Проверьте согласия участников перед продолжением.
           </Notice>
